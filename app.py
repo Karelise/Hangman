@@ -38,6 +38,12 @@ def get_display_word():
 #  Ensure that the function returns True for correct guesses and False for incorrect guesses.
 def check_correct_guess(input_letter):
     global guessed_letters
+    input_letter = input_letter.lower()
+    while input_letter not in guessed_letters:
+        guessed_letters+=input_letter
+        if input_letter not in hidden_word:
+            return False
+    return True
 
 # TODO TASK 3
 #  Implement the logic that tracks the number of attempts and determines if
