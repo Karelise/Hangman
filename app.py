@@ -25,6 +25,13 @@ def hangman_game():
 #  returns a string with letters revealed or hidden based on user guesses.
 def get_display_word():
     global hidden_word, guessed_letters
+    player_guess = ''
+    for letter in hidden_word:
+        if letter not in guessed_letters:
+            player_guess += '_'+' '
+        else:
+            player_guess += letter + ' '
+    return player_guess
 
 # TODO TASK 2
 #  Ensure that guesses are only added if they haven’t already been guessed.
