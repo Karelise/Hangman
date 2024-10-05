@@ -50,6 +50,9 @@ def check_correct_guess(input_letter):
 #  the player has lost (attempts ≥ 6).
 def check_lose():
     global attempts
+    while attempts < 6:
+        return False
+    return True
 
 # TODO TASK 4
 #  Ensure that the function correctly checks if all letters in hidden_word are
