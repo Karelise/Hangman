@@ -59,6 +59,10 @@ def check_lose():
 #  in the guessed_letters.
 def check_win():
     global hidden_word, guessed_letters
+    for letter in hidden_word:
+        if letter not in guessed_letters:
+            return False
+    return True
 
 @app.route('/guess', methods=['POST'])
 def guess():
