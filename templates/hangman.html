@@ -20,7 +20,7 @@
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(to right, #6a11cb, #2575fc);
+            background: linear-gradient(to right, #9b46d6, #46d6ce);
             margin: 0;
             padding: 0;
             color: #fff;
@@ -52,13 +52,18 @@
             color: #333;
             letter-spacing: 1px;
         }
+        n {
+            font-size: 1.25em;
+            color: #46d6ce;
+            letter-spacing: 1.25px;
+        }
         form {
             margin-top: 20px;
         }
         input[type="text"] {
             padding: 12px;
             font-size: 18px;
-            border: 2px solid #007bff;
+            border: 2px solid #e7f357;
             border-radius: 8px;
             width: 80px;
             text-align: center;
@@ -68,14 +73,14 @@
             font-size: 18px;
             border: none;
             border-radius: 8px;
-            background-color: #007bff;
+            background-color: #f384f0;
             color: #fff;
             cursor: pointer;
             margin-left: 10px;
             transition: background-color 0.3s ease, transform 0.2s ease;
         }
         button:hover {
-            background-color: #0056b3;
+            background-color: #9b46d6;
             transform: scale(1.05);
         }
     </style>
@@ -83,14 +88,24 @@
 <body>
     <div class="container">
         <h1>Hangman Game</h1>
+        <form id="newWord-form" action="/newWord" method="POST">
+            <input id="word-input" type="text" name="newWord" minlength="3" pattern="[A-Za-z]+" required>
+            <button type="submit">Add</button>
+        </form>
+        <n>Add your own words!</n>
         <div>
             <img src="{{ url_for('static', filename='images/hangman_' ~ remaining_attempts ~ '.png') }}" alt="Hangman Image" style="width: 250px; height: auto;">
         </div>
         <p>{{ word }}</p>
+        <p>{{ guessed_letters }}</p>
         <form id="guess-form" action="/guess" method="POST">
             <input id="letter-input" type="text" name="letter" maxlength="1" required>
             <button type="submit">Guess</button>
         </form>
+        <form id="hint-form" action="/hint" method="POST">
+            <button type="submit">Hint</button>
+        </form>
+        <n>{{available_hints}}</n>
     </div>
 </body>
 </html>
